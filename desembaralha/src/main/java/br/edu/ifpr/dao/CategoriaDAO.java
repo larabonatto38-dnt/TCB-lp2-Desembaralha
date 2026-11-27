@@ -77,9 +77,9 @@ public class CategoriaDAO {
         try {
             conexao = Conexao.conectar();
             stmt = conexao.prepareStatement(sql);
-            rs = stmt.executeQuery();
-
             stmt.setInt(1, id);
+            rs = stmt.executeQuery();
+            
             while (rs.next()) {
                 categoria = new Categoria();
                 categoria.setIdCategoria(rs.getInt("id_categoria"));

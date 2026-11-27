@@ -25,17 +25,23 @@ src/main/java/
 │   
 │
 ├── view/
-│   ├── TelaInicial.java !TODO
-│   ├── TelaJogo.java !TODO
-│   ├── TelaCategorias.java !TODO
-│   ├── TelaPalavras.java !TODO
-│   └── TelaHistorico.java !TODO
+│                       TelaInicial
+                          |
+        ┌─────────┬───────┼────────┬──────────┐
+        |         |       |        |          |
+  Criar Jogador  Jogar  Categorias Histórico Tutorial
+        |         |       |        |          |
+  TelaCadastro   Tela    Tela     Tela       Tela
+  Jogador       Dificuldade Categorias Histórico Tutorial
+                  |        |
+               TelaJogo  TelaPalavras
+│  
 │
 ├── controller/
-│   ├── CategoriaController.java !TODO
-│   ├── PalavraController.java !TODO
-│   ├── JogadorController.java !TODO
-│   ├── PartidaController.java !TODO
-│   └── RespostaPartidaController.java !TODO
+│   ├── CategoriaController.java #OK
+│   ├── PalavraController.java #OK
+│   ├── JogadorController.java #OK
+│   ├── PartidaController.java #OK
+│   └── RespostaPartidaController.java #OK
 │
 └── Main.java !TODO
