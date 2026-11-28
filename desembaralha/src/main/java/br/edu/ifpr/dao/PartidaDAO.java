@@ -14,7 +14,7 @@ public class PartidaDAO {
 
     // Registrar uma nova partida vinculada a um jogador e a uma palavra.
     public void inserir(Partida partida) throws SQLException {
-        String sql = "INSERT INTO partida(id_jog, id_pal, dificuldade, data_hora, pontuacao, status) VALUES (?,?,?,?,?,?);";
+        String sql = "INSERT INTO partida(id_jog, id_pal, dificuldade, data_hora, pontuacao, estatus) VALUES (?,?,?,?,?,?);";
         Connection conexao = null;
         PreparedStatement stmt = null;
 
@@ -61,7 +61,7 @@ public class PartidaDAO {
                 partida.setDificuldade(rs.getString("dificuldade").charAt(0));
                 partida.setDataHora(rs.getTimestamp("data_hora").toLocalDateTime());
                 partida.setPontuacao(rs.getInt("pontuacao"));
-                partida.setEstatus(rs.getBoolean("status"));
+                partida.setEstatus(rs.getBoolean("estatus"));
                 partidas.add(partida);
             }
 
@@ -97,7 +97,7 @@ public class PartidaDAO {
                 partida.setDificuldade(rs.getString("dificuldade").charAt(0));
                 partida.setDataHora(rs.getTimestamp("data_hora").toLocalDateTime());
                 partida.setPontuacao(rs.getInt("pontuacao"));
-                partida.setEstatus(rs.getBoolean("status"));
+                partida.setEstatus(rs.getBoolean("estatus"));
             }
 
         } catch (SQLException ex) {
@@ -112,7 +112,7 @@ public class PartidaDAO {
 
     // Consultar as partidas de determinado jogador.
     public List<Partida> consultarPorJogador(int idJogador) throws SQLException {
-        String sql = "SELECT * FROM partida WHERE id_jogador = ?";
+        String sql = "SELECT * FROM partida WHERE id_jog = ?";
         List<Partida> partidas = new ArrayList<>();
         Connection conexao = null;
         PreparedStatement stmt = null;
@@ -132,7 +132,7 @@ public class PartidaDAO {
                 partida.setDificuldade(rs.getString("dificuldade").charAt(0));
                 partida.setDataHora(rs.getTimestamp("data_hora").toLocalDateTime());
                 partida.setPontuacao(rs.getInt("pontuacao"));
-                partida.setEstatus(rs.getBoolean("status"));
+                partida.setEstatus(rs.getBoolean("estatus"));
                 partidas.add(partida);
             }
 
@@ -171,15 +171,15 @@ public class PartidaDAO {
     }
 
     // Atualizar o estado da partida.
-    public void atualizarStatus(int idPartida, boolean status) throws SQLException {
-        String sql = "UPDATE partida SET status = ? WHERE id_partida = ?";
+    public void atualizarStatus(int idPartida, boolean estatus) throws SQLException {
+        String sql = "UPDATE partida SET estatus = ? WHERE id_partida = ?";
         Connection conexao = null;
         PreparedStatement stmt = null;
 
         try {
             conexao = Conexao.conectar();
             stmt = conexao.prepareStatement(sql);
-            stmt.setBoolean(1, status);
+            stmt.setBoolean(1, estatus);
             stmt.setInt(2, idPartida);
             stmt.executeUpdate();
 

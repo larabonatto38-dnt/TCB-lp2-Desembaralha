@@ -71,7 +71,7 @@ public class RespostaPartidaDAO {
 
     // Consultar uma resposta pelo identificador.
     public RespostaPartida consultarPorId(int id) throws SQLException {
-        String sql = "SELECT * FROM resposta_par WHERE id_resposta = ?";
+        String sql = "SELECT * FROM resposta_partida WHERE id_resposta = ?";
         RespostaPartida resposta = null;
         Connection conexao = null;
         PreparedStatement stmt = null;
