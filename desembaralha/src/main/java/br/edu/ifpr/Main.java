@@ -11,12 +11,19 @@ import br.edu.ifpr.dao.PalavraDAO;
 import br.edu.ifpr.model.entities.Categoria;
 import br.edu.ifpr.model.entities.Jogador;
 import br.edu.ifpr.model.entities.Palavra;
+import br.edu.ifpr.view.TelaPalavras;
 
 public class Main {
 
     public static void main(String[] args) throws SQLException {
 
-        //Cria os objetos DAO que serão utilizados nos testes.
+        TelaPalavras tela = new TelaPalavras();
+
+        tela.setVisible(true);
+    
+
+
+        /*//Cria os objetos DAO que serão utilizados nos testes.
         CategoriaDAO categoriaDAO = new CategoriaDAO();
         JogadorDAO jogadorDAO = new JogadorDAO();
         PalavraDAO palavraDAO = new PalavraDAO();
@@ -167,7 +174,7 @@ public class Main {
 
         System.out.println("\n======================================");
         System.out.println(" TESTES DE INSERÇÃO E CONSULTA FINALIZADOS");
-        System.out.println("======================================");
+        System.out.println("======================================");*/
 
     }
 }

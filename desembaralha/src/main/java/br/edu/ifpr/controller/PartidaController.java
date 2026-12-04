@@ -3,6 +3,7 @@ package br.edu.ifpr.controller;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -85,6 +86,71 @@ public class PartidaController {
 
             // Exibe uma mensagem caso ocorra um erro ao iniciar a partida.
             System.out.println("Erro ao iniciar partida: " + e.getMessage());
+            return null;
+        }
+    }
+
+    // Embaralha as letras de uma palavra selecionada.
+    public static String embaralharPalavra(int idPalavra) {
+
+        try {
+            // Consulta a palavra pelo identificador.
+            Palavra palavra = palavraDAO.consultarPorId(idPalavra);
+
+            if (palavra == null) {
+                System.out.println("Palavra não encontrada.");
+                return null;
+            }
+
+            String palavraCorreta = palavra.getPalavraCorreta();
+
+            // Transforma a palavra em uma lista de caracteres.
+            List<Character> letras = new ArrayList<>();
+
+            for (int i = 0; i < palavraCorreta.length(); i++) {
+                letras.add(palavraCorreta.charAt(i));
+            }
+
+            // Embaralha as letras.
+            Random random = new Random();
+
+            Collections.shuffle(letras, random);
+
+            StringBuilder palavraEmbaralhada = new StringBuilder();
+
+            for (Character letra : letras) {
+                palavraEmbaralhada.append(letra);
+            }
+
+            // Evita mostrar a palavra na ordem original,
+            // quando existe uma troca possível.
+            if (palavraEmbaralhada.toString().equalsIgnoreCase(palavraCorreta)) {
+
+                for (int i = 0; i < letras.size(); i++) {
+                    for (int j = i + 1; j < letras.size(); j++) {
+
+                        if (!letras.get(i).equals(letras.get(j))) {
+
+                            Character auxiliar = letras.get(i);
+                            letras.set(i, letras.get(j));
+                            letras.set(j, auxiliar);
+
+                            palavraEmbaralhada = new StringBuilder();
+
+                            for (Character letra : letras) {
+                                palavraEmbaralhada.append(letra);
+                            }
+
+                            return palavraEmbaralhada.toString();
+                        }
+                    }
+                }
+            }
+
+            return palavraEmbaralhada.toString();
+
+        } catch (Exception e) {
+            System.out.println("Erro ao embaralhar palavra: " + e.getMessage());
             return null;
         }
     }

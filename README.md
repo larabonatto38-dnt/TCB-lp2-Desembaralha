@@ -24,7 +24,7 @@ src/main/java/
 │   └── RespostaPartida.java #OK
 │   
 │
-├── view/
+├── view/ #OK
 │                       TelaInicial
                           |
         ┌─────────┬───────┼────────┬──────────┐
