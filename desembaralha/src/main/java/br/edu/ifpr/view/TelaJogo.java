@@ -1,4 +1,3 @@
-
 package br.edu.ifpr.view;
 
 import java.awt.BorderLayout;
@@ -169,6 +168,9 @@ public class TelaJogo extends JFrame {
 
             if (partida != null) {
 
+                // Reinicia o contador de dicas.
+                quantidadeDicasUsadas = 0;
+
                 // Embaralha a palavra selecionada para a partida.
                 String palavraEmbaralhada = PartidaController.embaralharPalavra(partida.getIdPal());
 
@@ -184,6 +186,8 @@ public class TelaJogo extends JFrame {
 
                 lblResultado.setText("Digite a palavra correta!");
                 lblPontuacao.setText("Pontuação: 0");
+
+                txtResposta.setText("");
 
                 // Habilita os controles da partida.
                 txtResposta.setEnabled(true);
@@ -245,9 +249,8 @@ public class TelaJogo extends JFrame {
                     this,
                     "Parabéns! Você acertou!");
 
-            btnResponder.setEnabled(false);
-            btnDica.setEnabled(false);
-            txtResposta.setEnabled(false);
+            // Fecha a tela depois que a partida termina.
+            dispose();
 
         } else {
             lblResultado.setText(

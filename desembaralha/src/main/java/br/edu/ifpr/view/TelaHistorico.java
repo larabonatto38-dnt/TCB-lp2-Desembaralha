@@ -1,4 +1,3 @@
-
 package br.edu.ifpr.view;
 
 import java.awt.BorderLayout;
@@ -20,6 +19,7 @@ import javax.swing.JTextField;
 
 import br.edu.ifpr.controller.PartidaController;
 import br.edu.ifpr.dao.JogadorDAO;
+import br.edu.ifpr.dao.LimpezaDAO;
 import br.edu.ifpr.model.entities.Jogador;
 import br.edu.ifpr.model.entities.Partida;
 
@@ -31,10 +31,12 @@ public class TelaHistorico extends JFrame {
     private JTextField txtIdJogador;
 
     private JButton btnConsultar;
+    private JButton btnLimparBanco;
 
     private JTextArea areaHistorico;
 
     private JogadorDAO jogadorDAO;
+    private LimpezaDAO limpezaDAO;
 
     public TelaHistorico() {
         setTitle("Histórico de Partidas");
@@ -43,6 +45,7 @@ public class TelaHistorico extends JFrame {
         setLocationRelativeTo(null);
 
         jogadorDAO = new JogadorDAO();
+        limpezaDAO = new LimpezaDAO();
 
         criarComponentes();
         montarTela();
@@ -59,6 +62,7 @@ public class TelaHistorico extends JFrame {
         txtIdJogador = new JTextField();
 
         btnConsultar = new JButton("Consultar");
+        btnLimparBanco = new JButton("Limpar Banco de Dados");
 
         areaHistorico = new JTextArea();
         areaHistorico.setEditable(false);
@@ -69,6 +73,15 @@ public class TelaHistorico extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 consultarHistorico();
+            }
+        });
+
+        // Ação do botão limpar banco de dados.
+        btnLimparBanco.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                limparBancoDados();
             }
         });
     }
@@ -101,8 +114,12 @@ public class TelaHistorico extends JFrame {
         painelSuperior.add(painelTitulo, BorderLayout.NORTH);
         painelSuperior.add(painelConsulta, BorderLayout.CENTER);
 
+        JPanel painelInferior = new JPanel();
+        painelInferior.add(btnLimparBanco);
+
         painelPrincipal.add(painelSuperior, BorderLayout.NORTH);
         painelPrincipal.add(painelRolagem, BorderLayout.CENTER);
+        painelPrincipal.add(painelInferior, BorderLayout.SOUTH);
 
         add(painelPrincipal);
     }
@@ -123,7 +140,6 @@ public class TelaHistorico extends JFrame {
                 return;
             }
 
-            // Consulta o jogador pelo ID.
             Jogador jogador = jogadorDAO.consultarPorId(idJogador);
 
             if (jogador == null) {
@@ -135,7 +151,6 @@ public class TelaHistorico extends JFrame {
                 return;
             }
 
-            // Consulta as partidas do jogador.
             List<Partida> partidas =
                 PartidaController.consultarHistorico(idJogador);
 
@@ -149,7 +164,7 @@ public class TelaHistorico extends JFrame {
                 "ID: " + jogador.getIdJogador() + "\n\n"
             );
 
-            if (partidas.isEmpty()) {
+            if (partidas == null || partidas.isEmpty()) {
                 areaHistorico.append(
                     "Nenhuma partida encontrada para este jogador."
                 );
@@ -234,6 +249,48 @@ public class TelaHistorico extends JFrame {
                 this,
                 "Erro ao consultar histórico: " + e.getMessage()
             );
+        }
+    }
+
+    // Limpar todos os registros do banco de dados.
+    private void limparBancoDados() {
+
+        int confirmacao = JOptionPane.showConfirmDialog(
+            this,
+            "ATENÇÃO!\n\n"
+            + "Essa operação apagará TODOS os registros do banco de dados:\n"
+            + "- Respostas das partidas\n"
+            + "- Partidas\n"
+            + "- Palavras\n"
+            + "- Categorias\n"
+            + "- Jogadores\n\n"
+            + "Essa ação não poderá ser desfeita.\n"
+            + "Deseja realmente continuar?",
+            "Confirmar exclusão",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirmacao == JOptionPane.YES_OPTION) {
+
+            try {
+                limpezaDAO.limparBancoDados();
+
+                areaHistorico.setText("");
+                txtIdJogador.setText("");
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Todos os registros foram apagados com sucesso!"
+                );
+
+            } catch (Exception e) {
+
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao limpar o banco de dados: " + e.getMessage()
+                );
+            }
         }
     }
 
