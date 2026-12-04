@@ -4,6 +4,7 @@ import java.sql.SQLException;
 
 import br.edu.ifpr.dao.CategoriaDAO;
 import br.edu.ifpr.model.entities.Categoria;
+import java.util.List;
 
 // Responsável por validar os dados da categoria
 // e chamar o CategoriaDAO para realizar as operações no banco.
@@ -112,4 +113,34 @@ public class CategoriaController {
 
         return false;
     }
+
+
+    // Consulta todas as categorias cadastradas.
+    public static List<Categoria> consultarCategorias() {
+
+        try {
+            return categoriaDAO.consultarTodos();
+
+        } catch (SQLException e) {
+            System.out.println(
+                "Erro ao consultar categorias: " + e.getMessage()
+            );
+            return null;
+        }
+    }
+
+    // Consulta uma categoria pelo ID.
+    public static Categoria consultarCategoriaPorId(int id) {
+
+        try {
+            return categoriaDAO.consultarPorId(id);
+
+        } catch (SQLException e) {
+            System.out.println(
+                "Erro ao consultar categoria: " + e.getMessage()
+            );
+            return null;
+        }
+    }
+
 }

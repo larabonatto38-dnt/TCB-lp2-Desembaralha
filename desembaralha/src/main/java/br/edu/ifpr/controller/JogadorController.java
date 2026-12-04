@@ -103,4 +103,22 @@ public class JogadorController {
 
         return nome != null && !nome.trim().isEmpty();
     }
+
+    public static List<Jogador> consultarJogadores() {
+    try {
+        return jogadorDAO.consultarTodos();
+    } catch (SQLException e) {
+        System.out.println("Erro ao consultar jogadores: " + e.getMessage());
+        return null;
+    }
+}
+
+public static Jogador consultarJogadorPorId(int id) {
+    try {
+        return jogadorDAO.consultarPorId(id);
+    } catch (SQLException e) {
+        System.out.println("Erro ao consultar jogador: " + e.getMessage());
+        return null;
+    }
+}
 }

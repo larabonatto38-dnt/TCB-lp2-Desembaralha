@@ -1,7 +1,5 @@
-
 package br.edu.ifpr.view;
 
-import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,22 +7,22 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 public class TelaInicial extends JFrame {
 
     private JLabel lblTitulo;
 
-    private JButton btnCriarJogador;
+    private JButton btnJogadores;
     private JButton btnJogar;
     private JButton btnCategorias;
+    private JButton btnPalavras;
     private JButton btnHistorico;
     private JButton btnTutorial;
 
     public TelaInicial() {
         setTitle("Desembaralha");
-        setSize(500, 400);
+        setSize(500, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -33,97 +31,76 @@ public class TelaInicial extends JFrame {
         configurarEventos();
     }
 
-    // Criar os componentes da tela.
     private void criarComponentes() {
-        lblTitulo = new JLabel(
-            "DESEMBARALHA",
-            SwingConstants.CENTER
-        );
+        lblTitulo = new JLabel("DESEMBARALHA", SwingConstants.CENTER);
 
-        btnCriarJogador = new JButton("Criar Jogador");
+        btnJogadores = new JButton("Jogadores");
         btnJogar = new JButton("Jogar");
         btnCategorias = new JButton("Categorias");
+        btnPalavras = new JButton("Palavras");
         btnHistorico = new JButton("Histórico");
         btnTutorial = new JButton("Tutorial");
     }
 
-    // Organizar os componentes na tela.
     private void montarTela() {
-        setLayout(new BorderLayout());
+        setLayout(new GridLayout(7, 1, 10, 10));
 
-        JPanel painelTitulo = new JPanel();
-        painelTitulo.add(lblTitulo);
-
-        JPanel painelBotoes = new JPanel();
-        painelBotoes.setLayout(new GridLayout(5, 1, 10, 10));
-
-        painelBotoes.add(btnCriarJogador);
-        painelBotoes.add(btnJogar);
-        painelBotoes.add(btnCategorias);
-        painelBotoes.add(btnHistorico);
-        painelBotoes.add(btnTutorial);
-
-        add(painelTitulo, BorderLayout.NORTH);
-        add(painelBotoes, BorderLayout.CENTER);
+        add(lblTitulo);
+        add(btnJogadores);
+        add(btnJogar);
+        add(btnCategorias);
+        add(btnPalavras);
+        add(btnHistorico);
+        add(btnTutorial);
     }
 
-    // Configurar os eventos dos botões.
     private void configurarEventos() {
 
-        btnCriarJogador.addActionListener(new ActionListener() {
+        btnJogadores.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                TelaCadastroJogador tela =
-                    new TelaCadastroJogador();
-
-                tela.setVisible(true);
+                new TelaOpcoesJogadores().setVisible(true);
             }
         });
 
         btnJogar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                TelaDificuldade tela =
-                    new TelaDificuldade();
-
-                tela.setVisible(true);
+                new TelaDificuldade().setVisible(true);
             }
         });
 
         btnCategorias.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                TelaCategorias tela =
-                    new TelaCategorias();
+                new TelaOpcoesCategorias().setVisible(true);
+            }
+        });
 
-                tela.setVisible(true);
+        btnPalavras.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new TelaOpcoesPalavras().setVisible(true);
             }
         });
 
         btnHistorico.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                TelaHistorico tela =
-                    new TelaHistorico();
-
-                tela.setVisible(true);
+                new TelaHistorico().setVisible(true);
             }
         });
 
         btnTutorial.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                TelaTutorial tela =
-                    new TelaTutorial();
-
-                tela.setVisible(true);
+                new TelaTutorial().setVisible(true);
             }
         });
     }
 
-    // Getters dos botões.
-    public JButton getBtnCriarJogador() {
-        return btnCriarJogador;
+    public JButton getBtnJogadores() {
+        return btnJogadores;
     }
 
     public JButton getBtnJogar() {
@@ -132,6 +109,10 @@ public class TelaInicial extends JFrame {
 
     public JButton getBtnCategorias() {
         return btnCategorias;
+    }
+
+    public JButton getBtnPalavras() {
+        return btnPalavras;
     }
 
     public JButton getBtnHistorico() {
