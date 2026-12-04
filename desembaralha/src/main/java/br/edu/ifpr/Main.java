@@ -27,8 +27,7 @@ public class Main {
             JOptionPane.showMessageDialog(
                     null,
                     "Erro ao conectar ou inicializar o banco de dados: "
-                    + e.getMessage()
-            );
+                            + e.getMessage());
 
             return;
         }
@@ -37,7 +36,8 @@ public class Main {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
-                new TelaInicial().setVisible(true);
+                TelaInicial tela = new TelaInicial();
+                tela.setVisible(true);
             }
         });
     }

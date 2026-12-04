@@ -1,3 +1,4 @@
+
 package br.edu.ifpr.view;
 
 import java.awt.GridLayout;
@@ -19,6 +20,14 @@ public class TelaInicial extends JFrame {
     private JButton btnPalavras;
     private JButton btnHistorico;
     private JButton btnTutorial;
+
+    // Referências das telas abertas
+    private TelaOpcoesJogadores telaJogadores;
+    private TelaDificuldade telaDificuldade;
+    private TelaOpcoesCategorias telaCategorias;
+    private TelaOpcoesPalavras telaPalavras;
+    private TelaHistorico telaHistorico;
+    private TelaTutorial telaTutorial;
 
     public TelaInicial() {
         setTitle("Desembaralha");
@@ -59,42 +68,90 @@ public class TelaInicial extends JFrame {
         btnJogadores.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaOpcoesJogadores().setVisible(true);
+
+                if (telaJogadores == null
+                        || !telaJogadores.isDisplayable()) {
+                    telaJogadores = new TelaOpcoesJogadores();
+                }
+
+                telaJogadores.setVisible(true);
+                telaJogadores.toFront();
+                telaJogadores.requestFocus();
             }
         });
 
         btnJogar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaDificuldade().setVisible(true);
+
+                if (telaDificuldade == null
+                        || !telaDificuldade.isDisplayable()) {
+                    telaDificuldade = new TelaDificuldade();
+                }
+
+                telaDificuldade.setVisible(true);
+                telaDificuldade.toFront();
+                telaDificuldade.requestFocus();
             }
         });
 
         btnCategorias.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaOpcoesCategorias().setVisible(true);
+
+                if (telaCategorias == null
+                        || !telaCategorias.isDisplayable()) {
+                    telaCategorias = new TelaOpcoesCategorias();
+                }
+
+                telaCategorias.setVisible(true);
+                telaCategorias.toFront();
+                telaCategorias.requestFocus();
             }
         });
 
         btnPalavras.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaOpcoesPalavras().setVisible(true);
+
+                if (telaPalavras == null
+                        || !telaPalavras.isDisplayable()) {
+                    telaPalavras = new TelaOpcoesPalavras();
+                }
+
+                telaPalavras.setVisible(true);
+                telaPalavras.toFront();
+                telaPalavras.requestFocus();
             }
         });
 
         btnHistorico.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaHistorico().setVisible(true);
+
+                if (telaHistorico == null
+                        || !telaHistorico.isDisplayable()) {
+                    telaHistorico = new TelaHistorico();
+                }
+
+                telaHistorico.setVisible(true);
+                telaHistorico.toFront();
+                telaHistorico.requestFocus();
             }
         });
 
         btnTutorial.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaTutorial().setVisible(true);
+
+                if (telaTutorial == null
+                        || !telaTutorial.isDisplayable()) {
+                    telaTutorial = new TelaTutorial();
+                }
+
+                telaTutorial.setVisible(true);
+                telaTutorial.toFront();
+                telaTutorial.requestFocus();
             }
         });
     }
