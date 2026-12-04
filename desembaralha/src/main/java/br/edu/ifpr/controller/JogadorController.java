@@ -2,98 +2,105 @@
 package br.edu.ifpr.controller;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import br.edu.ifpr.dao.JogadorDAO;
 import br.edu.ifpr.model.entities.Jogador;
 
-//Receber o nome e chamar `JogadorDAO`.
+// Responsável por validar os dados do jogador e chamar o JogadorDAO para realizar as operações no banco.
 public class JogadorController {
 
+    // Cria um objeto DAO para acessar os dados dos jogadores.
     private static JogadorDAO jogadorDAO = new JogadorDAO();
 
-    //Realiza o cadastro de um novo jogador após validar os dados informados.
-    public static void cadastrarJogador(int id, String nome) {
-
-        //Verifica se o nome informado é válido.
-        if (!validarNome(nome)) {
-            System.out.println("Nome inválido!");
-            return;
-        }
-
-        //Verifica se o ID é um número positivo.
-        if (id <= 0) {
-            System.out.println("ID inválido! Informe um número positivo.");
-            return;
-        }
+    // Cadastra um novo jogador recebendo seu nome.
+    // Retorna o objeto Jogador cadastrado para a interface gráfica.
+    // Retorna null caso os dados sejam inválidos ou ocorra um erro.
+    public static Jogador cadastrarJogador(String nome) {
 
         try {
-            //Consulta o banco para verificar se o ID já pertence a outro jogador.
-            if (jogadorDAO.consultarPorId(id) != null) {
-                System.out.println("Esse ID já está cadastrado!");
-                return;
+
+            // Verifica se o nome foi informado corretamente.
+            if (!validarNome(nome)) {
+                System.out.println("O nome do jogador não pode estar vazio.");
+                return null;
             }
 
-            //Verifica se já existe um jogador cadastrado com o mesmo nome.
-            if (jogadorDAO.consultarPorNome(nome.trim()) != null) {
-                System.out.println("Esse nome já está cadastrado!");
-                return;
+            // Remove os espaços antes e depois do nome.
+            nome = nome.trim();
+
+            // Verifica se já existe um jogador cadastrado com esse nome.
+            // Caso exista, impede o cadastro duplicado.
+            if (jogadorDAO.consultarPorNome(nome) != null) {
+                System.out.println("Já existe um jogador cadastrado com esse nome.");
+                return null;
             }
 
-            //Cria um novo objeto Jogador para armazenar os dados do cadastro.
+            // Consulta todos os jogadores cadastrados no banco.
+            // Essa consulta será utilizada para definir o próximo ID.
+            List<Jogador> jogadores = jogadorDAO.consultarTodos();
+
+            // Define o primeiro ID como 1.
+            int proximoId = 1;
+
+            // Percorre os jogadores cadastrados para encontrar o maior ID.
+            for (Jogador jogadorExistente : jogadores) {
+
+                // Se encontrar um ID maior ou igual ao próximo ID,
+                // atualiza o valor para o ID seguinte.
+                if (jogadorExistente.getIdJogador() >= proximoId) {
+                    proximoId = jogadorExistente.getIdJogador() + 1;
+                }
+            }
+
+            // Cria um novo objeto Jogador para armazenar os dados.
             Jogador jogador = new Jogador();
 
-            //Define o ID escolhido pelo jogador.
-            jogador.setIdJogador(id);
+            // Define o ID e o nome do jogador.
+            jogador.setIdJogador(proximoId);
+            jogador.setNome(nome);
 
-            //Define o nome, removendo espaços desnecessários no início e no final.
-            jogador.setNome(nome.trim());
-
-            //Envia o objeto para o DAO realizar a inserção no banco de dados.
+            // Envia o objeto para o DAO realizar a inserção no banco.
             jogadorDAO.inserir(jogador);
 
+            // Retorna o jogador cadastrado para a interface gráfica.
+            return jogador;
+
         } catch (SQLException e) {
+
+            // Exibe uma mensagem caso ocorra um erro no banco de dados.
             System.out.println("Erro ao cadastrar jogador: " + e.getMessage());
+            return null;
         }
     }
 
-    //Consulta se o jogador já está cadastrado pelo nome.
-    public static void consultarJogadorPorNome(String nome) {
-
-        //Verifica se o nome informado é válido antes de realizar a consulta.
-        if (!validarNome(nome)) {
-            System.out.println("Nome inválido!");
-            return;
-        }
+    // Consulta um jogador pelo nome informado.
+    // Retorna o jogador encontrado ou null caso não exista.
+    public static Jogador consultarJogadorPorNome(String nome) {
 
         try {
-            //Busca no banco de dados um jogador com o nome informado.
-            Jogador jogador = jogadorDAO.consultarPorNome(nome.trim());
 
-            //Verifica se a consulta encontrou algum jogador.
-            if (jogador != null) {
-
-                //Exibe os dados do jogador encontrado.
-                System.out.println("Jogador encontrado!");
-                System.out.println("Nome: " + jogador.getNome());
-                System.out.println("ID: " + jogador.getIdJogador());
-
-            } else {
-                //Informa que não existe um jogador com esse nome cadastrado.
-                System.out.println("Jogador não encontrado!");
+            // Verifica se o nome informado é válido.
+            if (!validarNome(nome)) {
+                System.out.println("Informe um nome válido para consulta.");
+                return null;
             }
 
+            // Remove espaços desnecessários e realiza a consulta no DAO.
+            return jogadorDAO.consultarPorNome(nome.trim());
+
         } catch (SQLException e) {
+
+            // Exibe uma mensagem caso ocorra um erro na consulta.
             System.out.println("Erro ao consultar jogador: " + e.getMessage());
+            return null;
         }
     }
 
-    //Verifica se o nome informado é válido.
+    // Verifica se o nome do jogador foi preenchido.
+    // Retorna true se for válido e false caso esteja vazio ou seja null.
     public static boolean validarNome(String nome) {
-        boolean eValido = false;
-        //Retorna true se o nome não for nulo nem estiver vazio.
-        if (nome != null && !nome.trim().isEmpty()) {
-            eValido = true;
-        }
-        return eValido;
+
+        return nome != null && !nome.trim().isEmpty();
     }
 }
