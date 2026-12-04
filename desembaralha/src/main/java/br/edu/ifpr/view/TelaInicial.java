@@ -38,6 +38,11 @@ public class TelaInicial extends JFrame {
         criarComponentes();
         montarTela();
         configurarEventos();
+
+        // Recalcula a organização dos componentes
+        revalidate();
+        // Solicita que a interface seja redesenhada
+        repaint();
     }
 
     private void criarComponentes() {
