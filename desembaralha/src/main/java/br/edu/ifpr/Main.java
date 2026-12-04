@@ -1,4 +1,3 @@
-
 package br.edu.ifpr;
 
 import java.sql.Connection;
@@ -14,38 +13,31 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Testa a conexão com o banco de dados.
         try {
+            // Testa a conexão com o banco de dados.
             Connection conexao = Conexao.conectar();
 
-            if (conexao != null) {
-                System.out.println("Conexão com o banco realizada com sucesso!");
-                conexao.close();
-            }
+            conexao.close();
+
+            // Cadastra as categorias e palavras iniciais.
+            InicializadorDados.inicializar();
 
         } catch (SQLException e) {
 
-            System.out.println("Erro ao conectar com o banco de dados:");
-            System.out.println(e.getMessage());
-
             JOptionPane.showMessageDialog(
-                null,
-                "Não foi possível conectar ao banco de dados.\n"
-                + e.getMessage(),
-                "Erro de conexão",
-                JOptionPane.ERROR_MESSAGE
+                    null,
+                    "Erro ao conectar ou inicializar o banco de dados: "
+                    + e.getMessage()
             );
 
             return;
         }
 
-        // Abre a tela inicial do sistema.
+        // Abre a tela inicial do jogo.
         SwingUtilities.invokeLater(new Runnable() {
-
             @Override
             public void run() {
-                TelaInicial tela = new TelaInicial();
-                tela.setVisible(true);
+                new TelaInicial().setVisible(true);
             }
         });
     }
